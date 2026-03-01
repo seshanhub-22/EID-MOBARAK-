@@ -1,0 +1,189 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eid Mubarak 2026 ✨</title>
+  <meta name="description" content="Send beautiful Eid Mubarak wishes to your loved ones!"/>
+  <meta name="theme-color" content="#6b46c1"/>
+
+  <!-- EffectiveGate CPM Header Script -->
+  <script src="https://pl28819660.effectivegatecpm.com/83/da/4d/83da4dc9bbf5e78b0c42aa20e1e92d23.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#1e0533,#2c0b48,#4a148c);
+  color:white;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+  background-attachment:fixed;
+  position:relative;
+}
+.petals-container{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:1;overflow:hidden;
+}
+.petal{
+  position:absolute;width:20px;height:20px;
+  background:radial-gradient(circle at 30% 30%,#ff6b6b,#e63946,#d00000);
+  border-radius:40% 60% 70% 30% / 60% 30% 70% 40%;
+  opacity:0.7;animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-100vh) rotate(0deg);opacity:.8}
+  100%{transform:translateY(120vh) rotate(720deg);opacity:0}
+}
+.petals-layer1 .petal{animation-duration:12s}
+.petals-layer2 .petal{animation-duration:18s;opacity:.5}
+.petals-layer3 .petal{animation-duration:25s;opacity:.35}
+
+.container{
+  max-width:480px;margin:auto;padding:20px 18px;
+  text-align:center;position:relative;z-index:10;
+}
+.eid-gif{
+  width:100%;max-width:380px;margin:30px auto 25px;
+  border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:3.8rem;margin-bottom:8px;
+  background:linear-gradient(90deg,#f6d365,#fda085,#f093fb,#a78bfa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.subtitle{margin:0 10px 35px;opacity:.9}
+.name-input{
+  width:100%;max-width:360px;padding:16px 20px;
+  border:none;border-radius:50px;
+  background:rgba(255,255,255,.12);
+  color:white;margin-bottom:24px;
+}
+.btn{
+  padding:16px 38px;font-weight:600;
+  border-radius:50px;border:none;
+  cursor:pointer;margin:10px;
+}
+.btn-generate{
+  background:linear-gradient(45deg,#8b5cf6,#d946ef);
+  color:white;
+}
+.btn-whatsapp{
+  background:#25D366;color:white;display:none;
+}
+.wish-output{
+  margin:40px 0 50px;font-size:1.3rem;
+  padding:24px;background:rgba(255,255,255,.08);
+  border-radius:20px;min-height:100px;
+  display:none;
+}
+.audio-controls{
+  position:fixed;bottom:16px;right:16px;
+}
+.mute-btn{
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.15);
+  color:white;border:none;font-size:1.3rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="petals-container petals-layer1"></div>
+<div class="petals-container petals-layer2"></div>
+<div class="petals-container petals-layer3"></div>
+
+<div class="container">
+  <img src="eid.gif" alt="Eid Mubarak Animation" class="eid-gif">
+  <h1>Eid Mubarak!</h1>
+  <p class="subtitle">May the magic of Eid fill your life with joy, peace, love and endless blessings ✨🌙</p>
+
+  <input type="text" id="yourName" class="name-input" placeholder="Enter your name...">
+  <button class="btn btn-generate" id="generateBtn">✨ Generate Eid Wish ✨</button>
+
+  <div class="wish-output" id="wishOutput"></div>
+  <button class="btn btn-whatsapp" id="shareBtn">Share on WhatsApp</button>
+</div>
+
+<div class="audio-controls">
+  <button class="mute-btn" id="muteBtn">🔊</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function createPetals(layer,count){
+  const container=document.querySelector(`.${layer}`);
+  for(let i=0;i<count;i++){
+    const petal=document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDelay=Math.random()*20+"s";
+    container.appendChild(petal);
+  }
+}
+createPetals("petals-layer1",30);
+createPetals("petals-layer2",25);
+createPetals("petals-layer3",20);
+
+const nameInput=document.getElementById("yourName");
+const generateBtn=document.getElementById("generateBtn");
+const wishOutput=document.getElementById("wishOutput");
+const shareBtn=document.getElementById("shareBtn");
+const muteBtn=document.getElementById("muteBtn");
+const audio=document.getElementById("bgMusic");
+
+document.addEventListener("click",()=>{audio.volume=.3;audio.play().catch(()=>{})},{once:true});
+muteBtn.onclick=()=>{audio.muted=!audio.muted;muteBtn.textContent=audio.muted?"🔇":"🔊"};
+
+generateBtn.onclick=()=>{
+  const name=nameInput.value.trim();
+  if(!name){
+    wishOutput.innerHTML="Please enter your name 💜";
+    wishOutput.style.display="block";
+    shareBtn.style.display="none";
+    return;
+  }
+  const messages=[
+   `Eid Mubarak ${name}! 🌙 May this Eid bring immense joy and blessings! ✨`,
+   `${name} says: Eid Mubarak! 🕌 May Allah accept your good deeds 🤲`,
+   `Warm wishes from ${name}! 💜 Have a joyful and blessed Eid! 🎉`
+  ];
+  const msg=messages[Math.floor(Math.random()*messages.length)];
+  wishOutput.innerHTML=msg;
+  wishOutput.style.display="block";
+  shareBtn.style.display="inline-block";
+};
+
+shareBtn.onclick=()=>{
+  const text=wishOutput.innerText+"\n\nCreate yours: "+location.href;
+  window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(text),"_blank");
+};
+</script>
+
+<!-- Footer Ad -->
+<div style="margin:40px auto;display:flex;justify-content:center;">
+<script>
+  atOptions = {
+    'key' : 'f5fc3136763f9a01bac95cc9371b434c',
+    'format' : 'iframe',
+    'height' : 300,
+    'width' : 160,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/f5fc3136763f9a01bac95cc9371b434c/invoke.js"></script>
+</div>
+
+</body>
+</html>
